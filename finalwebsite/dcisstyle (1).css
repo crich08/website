@@ -104,10 +104,14 @@ label:focus {
 /*MAIN HEADER*/
 
 .dcis-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     padding: 12px 4%;
+    background-color: white;
     border-bottom: 1px solid gray;
     gap: 12px;
 }
