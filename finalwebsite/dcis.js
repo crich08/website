@@ -7,6 +7,8 @@
      3. Esc key closes an open popup
      4. Closing a popup doesn't leave it in the Back button history
      5. Logo fallback — a broken logo becomes an initials badge
+   6. Language — EN / PH (Filipino) switch, remembered in the browser
+      (the translations themselves live in i18n.js)
    ============================================================= */
 
 var searchInput = document.getElementById("searchInput");
@@ -14,6 +16,7 @@ var statusCount = document.getElementById("statusCount");
 var emptyState = document.getElementById("emptyState");
 var cards = document.querySelectorAll(".card");
 var categoryRadios = document.querySelectorAll(".filter");
+var currentLang = "en";   // "en" or "fil" (see section 6)
 
 
 /* ---------- 1 + 2. SEARCH AND LIVE COUNT ---------- */
@@ -29,9 +32,11 @@ function getSearchText(card) {
     return text.toLowerCase();
 }
 
-// Save each card's search text once, so we don't rebuild it on every key press
+// Save each card's search text once, so we don't rebuild it on every key press.
+// The English text is kept for good, so English words still work in Filipino mode.
 for (var i = 0; i < cards.length; i++) {
-    cards[i].dataset.search = getSearchText(cards[i]);
+    cards[i].dataset.searchEn = getSearchText(cards[i]);
+    cards[i].dataset.search = cards[i].dataset.searchEn;
 }
 
 function updateResults() {
@@ -62,8 +67,17 @@ function updateResults() {
         }
     }
 
-    statusCount.textContent = shown + (shown === 1 ? " service" : " services");
+    statusCount.textContent = countLabel(shown);
     emptyState.hidden = shown !== 0;
+}
+
+
+// "3 services" / "3 na serbisyo" — the wording depends on the language
+function countLabel(n) {
+    if (currentLang === "fil") {
+        return n + " serbisyo";
+    }
+    return n + (n === 1 ? " service" : " services");
 }
 
 // Run on every key press, and when a category chip is chosen
@@ -125,3 +139,94 @@ for (var l = 0; l < logos.length; l++) {
         });
     }
 }
+
+
+/* ---------- 6. LANGUAGE (EN / PH) ---------- */
+
+var langButtons = document.querySelectorAll(".language button");
+var translatableAttributes = ["alt", "aria-label", "placeholder", "title"];
+
+function translateText(source, dictionary) {
+    var leading = source.match(/^\s*/)[0];
+    var trailing = source.match(/\s*$/)[0];
+    var content = source.slice(leading.length, source.length - trailing.length);
+
+    if (!content) {
+        return source;
+    }
+
+    var key = content.replace(/\s+/g, " ");
+    return dictionary[key] === undefined ? source : leading + dictionary[key] + trailing;
+}
+
+function applyLanguage(lang) {
+    var dictionaries = window.TRANSLATIONS || {};
+    var dict = dictionaries[lang];
+    currentLang = lang !== "en" && dict ? lang : "en";
+    var activeDictionary = currentLang === "en" ? {} : dict;
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var textNode;
+    while ((textNode = walker.nextNode())) {
+        if (textNode._englishText === undefined) {
+            textNode._englishText = textNode.nodeValue;
+        }
+        textNode.nodeValue = translateText(textNode._englishText, activeDictionary);
+    }
+
+    var title = document.querySelector("title");
+    if (title) {
+        if (title.dataset.enTitle === undefined) {
+            title.dataset.enTitle = title.textContent;
+        }
+        title.textContent = translateText(title.dataset.enTitle, activeDictionary);
+    }
+
+    var elements = document.querySelectorAll("*");
+    for (var e = 0; e < elements.length; e++) {
+        var element = elements[e];
+        if (!element._enAttrs) {
+            element._enAttrs = {};
+        }
+        for (var a = 0; a < translatableAttributes.length; a++) {
+            var attr = translatableAttributes[a];
+            var value = element.getAttribute(attr);
+            if (value !== null) {
+                if (element._enAttrs[attr] === undefined) {
+                    element._enAttrs[attr] = value;
+                }
+                element.setAttribute(attr, translateText(element._enAttrs[attr], activeDictionary));
+            }
+        }
+    }
+
+    document.documentElement.lang = currentLang;
+
+    for (var b = 0; b < langButtons.length; b++) {
+        var active = langButtons[b].dataset.lang === currentLang;
+        langButtons[b].classList.toggle("on", active);
+        langButtons[b].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+
+    for (var c = 0; c < cards.length; c++) {
+        cards[c].dataset.search = currentLang === "en"
+            ? cards[c].dataset.searchEn
+            : cards[c].dataset.searchEn + " " + getSearchText(cards[c]);
+    }
+    updateResults();
+}
+
+for (var k = 0; k < langButtons.length; k++) {
+    langButtons[k].addEventListener("click", function () {
+        applyLanguage(this.dataset.lang);
+        try { localStorage.setItem("dcis-lang", this.dataset.lang); } catch (e) { /* private mode: just don't remember */ }
+    });
+}
+
+// Start in the language the visitor chose last time (English if none)
+try {
+    var savedLang = localStorage.getItem("dcis-lang");
+    if (savedLang && window.TRANSLATIONS && window.TRANSLATIONS[savedLang]) {
+        applyLanguage(savedLang);
+    }
+} catch (e) { /* storage blocked: stay in English */ }
