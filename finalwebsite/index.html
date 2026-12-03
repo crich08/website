@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO: descriptive title + meta description shown in search results -->
+    <title>DCIS | DabawONEyo — Davao City Public Services Directory</title>
+    <meta name="description" content="Find official Davao City public services in one place: DCWD, Davao Light, eBPLS business permits, PhilHealth XI, LTFRB XI and the City Treasurer's Office. Check requirements and office hours before you go.">
+    <link rel="stylesheet" href="dcisstyle (1).css">
+</head>
+
+<body>
+    <!-- SKIP LINK (accessibility): first thing keyboard users reach; jumps straight to the services -->
+    <a class="skip" href="#main">Skip to services</a>
+
+    <!-- TOP BAR (desktop only) -->
+    <div class="topbar">
+        <span>REPUBLIC OF THE PHILIPPINES</span>
+        <nav aria-label="Top links">
+            <a href="#top">HOME</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+    </div>
+
+    <!-- SITE HEADER -->
+    <header class="dcis-header" id="top">
+        <img class="davao-logo" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Davao_City_Ph_official_seal.png" alt="Davao City official seal" width="55" height="55">
+        <div class="brand">
+            <strong>DCIS | DabawONEyo</strong>
+            <small>DAVAO CITY INFORMATION SERVICES</small>
+        </div>
+
+        <!-- Main nav (desktop): single-page, so links jump to parts of this page -->
+        <nav class="dcis-main-nav" aria-label="Main">
+            <a class="active" href="#top">HOME</a>
+            <a href="#serviceList">Directory</a>
+        </nav>
+
+        <div class="language">
+            <button class="on" type="button">EN</button>
+            <button type="button">PH</button>
+        </div>
+
+        <!-- Burger (mobile): a link to #mobileMenu, opened by the :target pseudo-class -->
+        <a class="menu-burger" href="#mobileMenu" aria-label="Open menu">☰</a>
+
+        <!-- Mobile dropdown menu -->
+        <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile menu">
+            <a href="#top">Home</a>
+            <a href="#serviceList">Directory</a>
+            <a href="#faq">FAQ</a>
+            <a class="menu-close" href="#top">✕ Close menu</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+
+        <!-- CATEGORY FILTER (CSS only, no JavaScript)
+             These hidden radio buttons hold the chosen category.
+             The chips and the sidebar use <label for="..."> to tick them.
+             They sit BEFORE .sidebar and .content so the CSS general sibling
+             selector (~) can reach both. -->
+        <input class="filter" type="radio" name="cat" id="f-all" aria-label="Show all systems" checked>
+        <input class="filter" type="radio" name="cat" id="f-lgu" aria-label="Show LGU and taxes">
+        <input class="filter" type="radio" name="cat" id="f-utilities" aria-label="Show utilities and bills">
+        <input class="filter" type="radio" name="cat" id="f-health" aria-label="Show health and relief">
+        <input class="filter" type="radio" name="cat" id="f-transport" aria-label="Show transport and safety">
+
+        <!-- SIDEBAR (desktop only) -->
+        <aside class="sidebar">
+            <h2>FILTER BY CATEGORY</h2>
+            <ul class="categories">
+                <li><label for="f-all">All Systems</label></li>
+                <li><label for="f-lgu">LGU &amp; Taxes</label></li>
+                <li><label for="f-utilities">Utilities &amp; Bills</label></li>
+                <li><label for="f-health">Health &amp; Relief</label></li>
+                <li><label for="f-transport">Transport &amp; Safety</label></li>
+            </ul>
+
+            <h2>QUICK EMERGENCY CONTACTS</h2>
+            <ul class="contacts">
+                <li>Davao City 911<br><a href="tel:911">911</a></li>
+                <li>PNP Davao<br><a href="tel:+63822273003">(082) 227-3003</a></li>
+                <li>BFP Davao<br><a href="tel:+63822261408">(082) 226-1408</a></li>
+                <li>DCWD Hotline (24/7)<br><a href="tel:+63822353293">(082) 235-3293</a></li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content" id="main">
+
+            <!-- Hero: title + search -->
+            <section class="hero">
+                <div class="hero-text">
+                    <p class="crumb">HOME / PUBLIC SERVICES</p>
+                    <h1>Service Gateway</h1>
+                    <p class="lede">Find and access official Davao City government services, utilities, and local agencies — all in one place.</p>
+                </div>
+
+                <label class="search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="searchInput" type="search" placeholder="Search services..." autocomplete="off" aria-label="Search services">
+                </label>
+            </section>
+
+            <!-- Category chips (mobile only) — labels that tick the hidden radios above -->
+            <div class="chips">
+                <label for="f-all">All Systems</label>
+                <label for="f-lgu">LGU &amp; Taxes</label>
+                <label for="f-utilities">Utilities &amp; Bills</label>
+                <label for="f-health">Health &amp; Relief</label>
+                <label for="f-transport">Transport &amp; Safety</label>
+            </div>
+
+            <!-- Status line -->
+            <div class="status">
+                <h2 id="statusTitle">FEATURED SERVICES</h2>
+                <span id="statusCount" aria-live="polite">6 services</span>
+            </div>
+
+            <!-- SERVICE CARDS
+                 HOW TO ADD A SERVICE: copy one whole <article> (card + its popup),
+                 then change: the ids (svc-___, info-___, title-___), every href that
+                 points to them, data-cat, the logo, and the text. No CSS changes needed. -->
+            <div class="list" id="serviceList">
+
+                <!-- ===================== 1. DCWD ===================== -->
+                <article class="card" id="svc-dcwd" data-cat="utilities">
+                    <div class="head">
+                        <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjDG2_kz41eAf-q6ROifw67TXwTPmS2b_CjCGVNT1psbyFXxzDKRmuOEUA&amp;s=10" alt="DCWD logo" data-initials="DCWD" width="64" height="64" loading="lazy">
+                        <div class="info">
+                            <h3 class="name">Davao City Water District — DCWD</h3>
+                            <p class="desc">Water utility • Billing, connection, service requests</p>
+                            <span class="tag">Utilities &amp; Bills</span>
+                            <span class="tag gov">GOV’T OWNED</span>
+                        </div>
+                    </div>
+                    <p class="site">Official website: <a class="site-url" href="https://www.davao-water.gov.ph" target="_blank" rel="noopener">davao-water.gov.ph</a></p>
+
+                    <!-- BEFORE YOU CLICK: the only way into the official link is through this guide -->
+                    <a class="notice" href="#info-dcwd">
+                        <span class="q" aria-hidden="true">!</span>
+                        <span class="notice-text">
+                            <strong>BEFORE YOU CLICK</strong>
+                            <span>Read the requirements, office hours and service channels first.</span>
+                        </span>
+                        <span class="go" aria-hidden="true">→</span>
+                    </a>
+
+                    <!-- POPUP: hidden until the URL ends in #info-dcwd (:target) -->
+                    <div class="popup" id="info-dcwd" role="dialog" aria-labelledby="title-dcwd">
+                        <a class="popup-bg" href="#svc-dcwd" tabindex="-1" aria-hidden="true"></a>
+                        <div class="popup-box">
+                            <a class="close" href="#svc-dcwd" aria-label="Close DCWD information">✕</a>
+                            <h3 class="popup-title" id="title-dcwd">Davao City Water District — DCWD</h3>
+
+                            <!-- a. BEFORE YOU CLICK GUIDE -->
+                            <section class="guide">
+                                <h4>⚠ Before You Click</h4>
+                                <div class="guide-grid">
+                                    <div>
+                                        <h5>Requirements</h5>
+                                        <ul>
+                                            <li>Account number (printed on your water bill)</li>
+                                            <li>Valid ID for walk-in transactions</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5>Office hours</h5>
+                                        <p>Call center: 24/7<br>Bajada office: Mon–Fri, 7:30 AM – 5:00 PM<br>(call ahead to confirm)</p>
+                                    </div>
+                                    <div>
+                                        <h5>Service channels</h5>
+                                        <ul>
+                                            <li>Online: davao-water.gov.ph (with chat support)</li>
+                                            <li>Walk-in: Km. 5, J.P. Laurel Ave., Bajada</li>
+                                            <li>Hotline: (082) 235-3293</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <ul class="safe">
+                                    <li>Check that the address is davao-water.gov.ph — dcwd.gov.ph is a different water district (Dagupan)</li>
+                                    <li>Use a private, secure network — never pay over public Wi-Fi</li>
+                                    <li>Never share passwords, PINs, or OTPs with anyone who messages you</li>
+                                    <li>Report suspicious pages to DCWD's official Facebook page: facebook.com/officialDCWD</li>
+                                </ul>
+                            </section>
+
+                            <!-- b. THE 7 INFO FIELDS -->
+                            <div class="more">
+                                <div class="detail">
+                                    <div class="col">
+                                        <h4>01 — Name &amp; Purpose</h4>
+                                        <p>The Davao City Water District (DCWD) is a government-owned and controlled corporation mandated to provide safe, potable, and adequate water supply to residents of Davao City. It operates under the Local Water Utilities Administration (LWUA).</p>
+
+                                        <h4>02 — Official Link</h4>
+                                        <p>https://www.davao-water.gov.ph</p>
+
+                                        <h4>03 — Contact Details</h4>
+                                        <p>📞 <a href="tel:+63822353293">(082) 235-3293</a> (24/7)<br>📞 <a href="tel:+63822446767">(082) 244-6767</a><br>📱 Text: <a href="tel:+639277988966">0927-798-8966</a><br>✉ <a href="mailto:publicinfo@davao-water.gov.ph">publicinfo@davao-water.gov.ph</a></p>
+
+                                        <h4>04 — Office Address</h4>
+                                        <p>Km. 5, J.P. Laurel Ave., Bajada<br>Davao City 8000, Philippines</p>
+                                        <iframe class="map" src="https://www.google.com/maps?q=Davao+City+Water+District%2C+J.P.+Laurel+Ave%2C+Bajada%2C+Davao+City&amp;output=embed" title="Map: DCWD main office" loading="lazy"></iframe>
+                                    </div>
+
+                                    <div class="col">
+                                        <h4>05 — Latest Updates</h4>
+                                        <div class="box"><strong>Bulletin</strong>Most of the city's supply now comes from the Davao City Bulk Water Supply Project, which treats surface water from the Tamugan River.</div>
+
+                                        <h4>06 — Announcements</h4>
+                                        <div class="box"><strong>Notice</strong>Service interruption advisories are posted on davao-water.gov.ph and facebook.com/officialDCWD.</div>
+
+                                        <h4>07 — Services Offered</h4>
+                                        <ul class="svc">
+                                            <li>New Water Connection</li>
+                                            <li>Bill Payment (Online)</li>
+                                            <li>Bill Payment (Walk-in)</li>
+                                            <li>Leak Report &amp; Repair</li>
+                                            <li>Service Interruption Req.</li>
+                                            <li>Account Transfer</li>
+                                            <li>Senior Citizen Discount</li>
+                                            <li>Meter Testing Request</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- c. PROCEED BUTTON (only after the guide) -->
+                            <a class="linkbtn" href="https://www.davao-water.gov.ph" target="_blank" rel="noopener">I've read the guide — Proceed to davao-water.gov.ph ↗</a>
+                            <a class="back" href="#svc-dcwd">← Back to services</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ===================== 2. DAVAO LIGHT ===================== -->
+                <article class="card" id="svc-dlp" data-cat="utilities">
+                    <div class="head">
+                        <img class="logo" src="https://pbs.twimg.com/profile_images/1387279998839521281/6IYKWfkQ_400x400.jpg" alt="Davao Light logo" data-initials="DLPC" width="64" height="64" loading="lazy">
+                        <div class="info">
+                            <h3 class="name">Davao Light &amp; Power Co.</h3>
+                            <p class="desc">Electric utility • Bills, outages, meter applications</p>
+                            <span class="tag">Utilities &amp; Bills</span>
+                            <span class="tag priv">PRIVATE UTILITY</span>
+                        </div>
+                    </div>
+                    <p class="site">Official website: <a class="site-url" href="https://www.davaolight.com/" target="_blank" rel="noopener">davaolight.com</a></p>
+
+                    <a class="notice" href="#info-dlp">
+                        <span class="q" aria-hidden="true">!</span>
+                        <span class="notice-text">
+                            <strong>BEFORE YOU CLICK</strong>
+                            <span>Read the requirements, office hours and service channels first.</span>
+                        </span>
+                        <span class="go" aria-hidden="true">→</span>
+                    </a>
+
+                    <div class="popup" id="info-dlp" role="dialog" aria-labelledby="title-dlp">
+                        <a class="popup-bg" href="#svc-dlp" tabindex="-1" aria-hidden="true"></a>
+                        <div class="popup-box">
+                            <a class="close" href="#svc-dlp" aria-label="Close Davao Light information">✕</a>
+                            <h3 class="popup-title" id="title-dlp">Davao Light &amp; Power Co.</h3>
+
+                            <section class="guide">
+                                <h4>⚠ Before You Click</h4>
+                                <div class="guide-grid">
+                                    <div>
+                                        <h5>Requirements</h5>
+                                        <ul>
+                                            <li>Account number (printed on your electric bill)</li>
+                                            <li>Valid ID for walk-in transactions</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5>Office hours</h5>
+                                        <p>Contact Center: 24/7<br>Service centers: Mon–Fri, 8:00 AM – 5:00 PM (with noon break)<br>Hours vary per branch</p>
+                                    </div>
+                                    <div>
+                                        <h5>Service channels</h5>
+                                        <ul>
+                                            <li>Online: davaolight.com</li>
+                                            <li>Hotline: (082) 229-3572</li>
+                                            <li>Email: davaolight@aboitiz.com</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <ul class="safe">
+                                    <li>Check that the URL is https://davaolight.com before entering account details</li>
+                                    <li>Report outages and fallen lines to the 24/7 hotline, not to random social media pages</li>
+                                </ul>
+                            </section>
+
+                            <div class="more">
+                                <div class="detail">
+                                    <div class="col">
+                                        <h4>01 — Name &amp; Purpose</h4>
+                                        <p>Davao Light and Power Co., Inc. is an AboitizPower subsidiary and the country's third-largest electric distribution utility, holding the franchise to supply power to Davao City.</p>
+
+                                        <h4>02 — Official Link</h4>
+                                        <p>https://davaolight.com</p>
+
+                                        <h4>03 — Contact Details</h4>
+                                        <p>📞 <a href="tel:+63822293572">(082) 229-3572</a><br>📱 <a href="tel:+639209701357">0920 970 1357</a><br>📱 <a href="tel:+639178642793">0917 864 2793</a><br>✉ <a href="mailto:davaolight@aboitiz.com">davaolight@aboitiz.com</a></p>
+
+                                        <h4>04 — Office Address</h4>
+                                        <p>C. Bangoy Sr. Street, Poblacion District<br>Davao City 8000, Philippines</p>
+                                        <iframe class="map" src="https://www.google.com/maps?q=Davao+Light+and+Power+Co%2C+C.+Bangoy+Sr.+Street%2C+Davao+City&amp;output=embed" title="Map: Davao Light main office" loading="lazy"></iframe>
+                                    </div>
+
+                                    <div class="col">
+                                        <h4>05 — Latest Updates</h4>
+                                        <div class="box"><strong>Bulletin</strong>Scheduled power interruptions are posted under News &amp; Advisories on davaolight.com.</div>
+
+                                        <h4>06 — Announcements</h4>
+                                        <div class="box"><strong>Notice</strong>Meter applications are handled at the MSC Bldg., C.M. Recto Avenue service center.</div>
+
+                                        <h4>07 — Services Offered</h4>
+                                        <ul class="svc">
+                                            <li>Bills Payment</li>
+                                            <li>New Meter Application</li>
+                                            <li>Reconnection</li>
+                                            <li>Outage Reporting</li>
+                                            <li>BIR-related Transactions</li>
+                                            <li>Account Inquiries</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a class="linkbtn" href="https://davaolight.com" target="_blank" rel="noopener">I've read the guide — Proceed to davaolight.com ↗</a>
+                            <a class="back" href="#svc-dlp">← Back to services</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ===================== 3. eBPLS ===================== -->
+                <article class="card" id="svc-ebpls" data-cat="lgu">
+                    <div class="head">
+                        <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Davao_City_Ph_official_seal.png" alt="Davao City seal" data-initials="BPLS" width="64" height="64" loading="lazy">
+                        <div class="info">
+                            <h3 class="name">eBPLS — Business Permit &amp; Licensing</h3>
+                            <p class="desc">New applications and renewal of city business permits</p>
+                            <span class="tag">LGU &amp; Taxes</span>
+                            <span class="tag gov">GOV’T OWNED</span>
+                        </div>
+                    </div>
+                    <p class="site">Official website: <a class="site-url" href="https://appbts.davaocity.gov.ph/" target="_blank" rel="noopener">appbts.davaocity.gov.ph</a></p>
+
+                    <a class="notice" href="#info-ebpls">
+                        <span class="q" aria-hidden="true">!</span>
+                        <span class="notice-text">
+                            <strong>BEFORE YOU CLICK</strong>
+                            <span>Read the requirements, office hours and service channels first.</span>
+                        </span>
+                        <span class="go" aria-hidden="true">→</span>
+                    </a>
+
+                    <div class="popup" id="info-ebpls" role="dialog" aria-labelledby="title-ebpls">
+                        <a class="popup-bg" href="#svc-ebpls" tabindex="-1" aria-hidden="true"></a>
+                        <div class="popup-box">
+                            <a class="close" href="#svc-ebpls" aria-label="Close eBPLS information">✕</a>
+                            <h3 class="popup-title" id="title-ebpls">eBPLS — Business Permit &amp; Licensing</h3>
+
+                            <section class="guide">
+                                <h4>⚠ Before You Click</h4>
+                                <div class="guide-grid">
+                                    <div>
+                                        <h5>Requirements (renewal)</h5>
+                                        <ul>
+                                            <li>Previous Mayor's and Business Permits</li>
+                                            <li>Previous official receipts</li>
+                                            <li>Notarized list of all employees</li>
+                                            <li>Authority to transact (if not the owner)</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5>Office hours</h5>
+                                        <p>Mon–Fri: 8:00 AM – 5:00 PM</p>
+                                    </div>
+                                    <div>
+                                        <h5>Service channels</h5>
+                                        <ul>
+                                            <li>Online: appbts.davaocity.gov.ph</li>
+                                            <li>Walk-in: Business Bureau, SP Bldg.</li>
+                                            <li>Phone: (082) 241-1000 loc. 377/378</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <ul class="safe">
+                                    <li>3 steps: File → Pay → Claim. Each step can be done online or on-site</li>
+                                    <li>New businesses also need a Barangay Clearance first</li>
+                                </ul>
+                            </section>
+
+                            <div class="more">
+                                <div class="detail">
+                                    <div class="col">
+                                        <h4>01 — Name &amp; Purpose</h4>
+                                        <p>The Online Business Permit and Licensing System of the Davao City Business Bureau. It handles the filing, payment and claiming of business (Mayor's) permits for businesses operating in Davao City.</p>
+
+                                        <h4>02 — Official Link</h4>
+                                        <p>https://appbts.davaocity.gov.ph</p>
+
+                                        <h4>03 — Contact Details</h4>
+                                        <p>📞 <a href="tel:+63822411000">(082) 241-1000</a> loc. 377 / 378 / 379 / 381<br>✉ <a href="mailto:busbureau@davaocity.gov.ph">busbureau@davaocity.gov.ph</a></p>
+
+                                        <h4>04 — Office Address</h4>
+                                        <p>Ground Floor, Sangguniang Panlungsod Bldg.<br>San Pedro St., Davao City 8000</p>
+                                        <iframe class="map" src="https://www.google.com/maps?q=Sangguniang+Panlungsod+Building%2C+San+Pedro+St%2C+Davao+City&amp;output=embed" title="Map: Business Bureau, SP Building" loading="lazy"></iframe>
+                                    </div>
+
+                                    <div class="col">
+                                        <h4>05 — Latest Updates</h4>
+                                        <div class="box"><strong>Bulletin</strong>The 2026 one-stop shop for permit renewal ran January 5–31, 2026.</div>
+
+                                        <h4>06 — Announcements</h4>
+                                        <div class="box"><strong>Notice</strong>Taxes and fees can be paid online via Landbank after filing on appbts.davaocity.gov.ph.</div>
+
+                                        <h4>07 — Services Offered</h4>
+                                        <ul class="svc">
+                                            <li>New Business Permit</li>
+                                            <li>Renewal of Business Permit</li>
+                                            <li>Cancellation of Permit</li>
+                                            <li>Occupational Permit</li>
+                                            <li>Special Permit</li>
+                                            <li>Business Inspection</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a class="linkbtn" href="https://appbts.davaocity.gov.ph" target="_blank" rel="noopener">I've read the guide — Proceed to appbts.davaocity.gov.ph ↗</a>
+                            <a class="back" href="#svc-ebpls">← Back to services</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ===================== 4. PHILHEALTH XI ===================== -->
+                <article class="card" id="svc-ph" data-cat="health">
+                    <div class="head">
+                        <img class="logo" src="https://www.philhealth.gov.ph/images/philhealth-official-logo.png" alt="PhilHealth logo" data-initials="PH" width="64" height="64" loading="lazy">
+                        <div class="info">
+                            <h3 class="name">PhilHealth Regional Office XI</h3>
+                            <p class="desc">Health insurance contributions, member data record, benefit claims</p>
+                            <span class="tag">Health &amp; Relief</span>
+                            <span class="tag gov">GOV’T OWNED</span>
+                        </div>
+                    </div>
+                    <p class="site">Official website: <a class="site-url" href="https://www.philhealth.gov.ph/" target="_blank" rel="noopener">philhealth.gov.ph</a></p>
+
+                    <a class="notice" href="#info-ph">
+                        <span class="q" aria-hidden="true">!</span>
+                        <span class="notice-text">
+                            <strong>BEFORE YOU CLICK</strong>
+                            <span>Read the requirements, office hours and service channels first.</span>
+                        </span>
+                        <span class="go" aria-hidden="true">→</span>
+                    </a>
+
+                    <div class="popup" id="info-ph" role="dialog" aria-labelledby="title-ph">
+                        <a class="popup-bg" href="#svc-ph" tabindex="-1" aria-hidden="true"></a>
+                        <div class="popup-box">
+                            <a class="close" href="#svc-ph" aria-label="Close PhilHealth information">✕</a>
+                            <h3 class="popup-title" id="title-ph">PhilHealth Regional Office XI</h3>
+
+                            <section class="guide">
+                                <h4>⚠ Before You Click</h4>
+                                <div class="guide-grid">
+                                    <div>
+                                        <h5>Requirements</h5>
+                                        <ul>
+                                            <li>PhilHealth Identification Number (PIN)</li>
+                                            <li>Valid ID</li>
+                                            <li>Mobile number (required for registration)</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5>Office hours</h5>
+                                        <p>Mon–Fri: 8:00 AM – 5:00 PM<br>(call ahead to confirm)</p>
+                                    </div>
+                                    <div>
+                                        <h5>Service channels</h5>
+                                        <ul>
+                                            <li>Online: philhealth.gov.ph</li>
+                                            <li>Call center: (02) 441-7442</li>
+                                            <li>Walk-in: Valgosons Bldg., Bolton Ext.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <ul class="safe">
+                                    <li>Your PIN is permanent — keep it private and use it for every transaction</li>
+                                    <li>Official concerns can be sent to actioncenter@philhealth.gov.ph</li>
+                                </ul>
+                            </section>
+
+                            <div class="more">
+                                <div class="detail">
+                                    <div class="col">
+                                        <h4>01 — Name &amp; Purpose</h4>
+                                        <p>The Davao Region office of the Philippine Health Insurance Corporation. It handles member registration, contributions and benefit claims under the National Health Insurance Program.</p>
+
+                                        <h4>02 — Official Link</h4>
+                                        <p>https://www.philhealth.gov.ph</p>
+
+                                        <h4>03 — Contact Details</h4>
+                                        <p>📞 <a href="tel:+63822952133">(082) 295-2133</a> (local line)<br>📞 <a href="tel:+6324417442">(02) 441-7442</a> (call center)<br>✉ <a href="mailto:actioncenter@philhealth.gov.ph">actioncenter@philhealth.gov.ph</a></p>
+
+                                        <h4>04 — Office Address</h4>
+                                        <p>Valgosons Building, Bolton Extension<br>Poblacion, Davao City 8000</p>
+                                        <iframe class="map" src="https://www.google.com/maps?q=Valgosons+Building%2C+Bolton+Extension%2C+Davao+City&amp;output=embed" title="Map: PhilHealth Regional Office XI" loading="lazy"></iframe>
+                                    </div>
+
+                                    <div class="col">
+                                        <h4>05 — Latest Updates</h4>
+                                        <div class="box"><strong>Bulletin</strong>Check philhealth.gov.ph advisories for the latest benefit and contribution updates.</div>
+
+                                        <h4>06 — Announcements</h4>
+                                        <div class="box"><strong>Notice</strong>Membership, contribution and benefit concerns are handled at the LHIO Davao counters.</div>
+
+                                        <h4>07 — Services Offered</h4>
+                                        <ul class="svc">
+                                            <li>Member Registration</li>
+                                            <li>Contribution Payment</li>
+                                            <li>Member Data Record Update</li>
+                                            <li>Benefit Claims</li>
+                                            <li>Employer Registration</li>
+                                            <li>Facility Accreditation</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a class="linkbtn" href="https://www.philhealth.gov.ph" target="_blank" rel="noopener">I've read the guide — Proceed to philhealth.gov.ph ↗</a>
+                            <a class="back" href="#svc-ph">← Back to services</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ===================== 5. LTFRB XI ===================== -->
+                <article class="card" id="svc-ltfrb" data-cat="transport">
+                    <div class="head">
+                        <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrX29fbs0VOfZa-bN-c2RD_DRUwz20c9SU5NJpDJHCExwH2Zb7oQvJXrBX&amp;s=10" alt="LTFRB logo" data-initials="LTFRB" width="64" height="64" loading="lazy">
+                        <div class="info">
+                            <h3 class="name">LTFRB Region XI</h3>
+                            <p class="desc">Franchises, transport complaints and public utility vehicle records</p>
+                            <span class="tag">Transport &amp; Safety</span>
+                            <span class="tag gov">GOV’T OWNED</span>
+                        </div>
+                    </div>
+                    <p class="site">Official website: <a class="site-url" href="https://ltfrb.gov.ph/" target="_blank" rel="noopener">ltfrb.gov.ph</a></p>
+
+                    <a class="notice" href="#info-ltfrb">
+                        <span class="q" aria-hidden="true">!</span>
+                        <span class="notice-text">
+                            <strong>BEFORE YOU CLICK</strong>
+                            <span>Read the requirements, office hours and service channels first.</span>
+                        </span>
+                        <span class="go" aria-hidden="true">→</span>
+                    </a>
+
+                    <div class="popup" id="info-ltfrb" role="dialog" aria-labelledby="title-ltfrb">
+                        <a class="popup-bg" href="#svc-ltfrb" tabindex="-1" aria-hidden="true"></a>
+                        <div class="popup-box">
+                            <a class="close" href="#svc-ltfrb" aria-label="Close LTFRB information">✕</a>
+                            <h3 class="popup-title" id="title-ltfrb">LTFRB Region XI</h3>
+
+                            <section class="guide">
+                                <h4>⚠ Before You Click</h4>
+                                <div class="guide-grid">
+                                    <div>
+                                        <h5>Requirements</h5>
+                                        <ul>
+                                            <li>Franchise / case number (for existing operators)</li>
+                                            <li>Vehicle OR/CR</li>
+                                            <li>Valid ID</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5>Office hours</h5>
+                                        <p>Mon–Fri: 8:00 AM – 5:00 PM<br>(call ahead to confirm)</p>
+                                    </div>
+                                    <div>
+                                        <h5>Service channels</h5>
+                                        <ul>
+                                            <li>Online: ltfrb.gov.ph</li>
+                                            <li>Walk-in: Libby Road, Puan</li>
+                                            <li>Phone: (082) 296-9646</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <ul class="safe">
+                                    <li>Deal only with the LTFRB office — avoid fixers offering faster franchise processing</li>
+                                    <li>For complaints, note the vehicle's plate number, route, date and time</li>
+                                </ul>
+                            </section>
+
+                            <div class="more">
+                                <div class="detail">
+                                    <div class="col">
+                                        <h4>01 — Name &amp; Purpose</h4>
+                                        <p>The Davao Region office of the Land Transportation Franchising and Regulatory Board. It grants franchises and permits to public utility vehicles and handles commuter complaints and route changes.</p>
+
+                                        <h4>02 — Official Link</h4>
+                                        <p>https://ltfrb.gov.ph</p>
+
+                                        <h4>03 — Contact Details</h4>
+                                        <p>📞 <a href="tel:+63822969646">(082) 296-9646</a><br>📞 <a href="tel:+63822967867">(082) 296-7867</a><br>📞 <a href="tel:+63822967866">(082) 296-7866</a></p>
+
+                                        <h4>04 — Office Address</h4>
+                                        <p>Libby Road, Puan, Talomo District<br>Davao City 8000</p>
+                                        <iframe class="map" src="https://www.google.com/maps?q=LTFRB+Region+XI%2C+Libby+Road%2C+Puan%2C+Davao+City&amp;output=embed" title="Map: LTFRB Region XI office" loading="lazy"></iframe>
+                                    </div>
+
+                                    <div class="col">
+                                        <h4>05 — Latest Updates</h4>
+                                        <div class="box"><strong>Bulletin</strong>Route changes and special permits are announced on the official LTFRB XI Facebook page.</div>
+
+                                        <h4>06 — Announcements</h4>
+                                        <div class="box"><strong>Notice</strong>Special permits for extra trips are usually issued during holiday travel seasons.</div>
+
+                                        <h4>07 — Services Offered</h4>
+                                        <ul class="svc">
+                                            <li>Franchise Application</li>
+                                            <li>Franchise Renewal</li>
+                                            <li>Special Permits</li>
+                                            <li>Route Modification</li>
+                                            <li>Commuter Complaints</li>
+                                            <li>PUV Records</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a class="linkbtn" href="https://ltfrb.gov.ph" target="_blank" rel="noopener">I've read the guide — Proceed to ltfrb.gov.ph ↗</a>
+                            <a class="back" href="#svc-ltfrb">← Back to services</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ===================== 6. CITY TREASURER'S OFFICE ===================== -->
+                <article class="card" id="svc-ct" data-cat="lgu">
+                    <div class="head">
+                        <img class="logo" src="https://davaocity.gov.ph/wp-content/uploads/2023/12/CTO.png" alt="City Treasurer's Office logo" data-initials="CTO" width="64" height="64" loading="lazy">
+                        <div class="info">
+                            <h3 class="name">City Treasurer’s Office</h3>
+                            <p class="desc">Real property tax payment, tax clearance, official receipts and certifications</p>
+                            <span class="tag">LGU &amp; Taxes</span>
+                            <span class="tag gov">GOV’T OWNED</span>
+                        </div>
+                    </div>
+                    <p class="site">Official website: <a class="site-url" href="https://davaocity.gov.ph/city-treasurers-office/" target="_blank" rel="noopener">city-treasurers-office</a></p>
+
+                    <a class="notice" href="#info-ct">
+                        <span class="q" aria-hidden="true">!</span>
+                        <span class="notice-text">
+                            <strong>BEFORE YOU CLICK</strong>
+                            <span>Read the requirements, office hours and service channels first.</span>
+                        </span>
+                        <span class="go" aria-hidden="true">→</span>
+                    </a>
+
+                    <div class="popup" id="info-ct" role="dialog" aria-labelledby="title-ct">
+                        <a class="popup-bg" href="#svc-ct" tabindex="-1" aria-hidden="true"></a>
+                        <div class="popup-box">
+                            <a class="close" href="#svc-ct" aria-label="Close City Treasurer's Office information">✕</a>
+                            <h3 class="popup-title" id="title-ct">City Treasurer’s Office</h3>
+
+                            <section class="guide">
+                                <h4>⚠ Before You Click</h4>
+                                <div class="guide-grid">
+                                    <div>
+                                        <h5>Requirements</h5>
+                                        <ul>
+                                            <li>Tax declaration number or previous official receipt</li>
+                                            <li>Valid ID</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5>Office hours</h5>
+                                        <p>Mon–Fri: 8:00 AM – 5:00 PM</p>
+                                    </div>
+                                    <div>
+                                        <h5>Service channels</h5>
+                                        <ul>
+                                            <li>Online payment: davaocity.gov.ph</li>
+                                            <li>Walk-in: Room 1, City Hall Bldg.</li>
+                                            <li>Hotline: (082) 225-0200</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <ul class="safe">
+                                    <li>Pay before the deadline to avoid surcharges and interest</li>
+                                    <li>Keep your official receipt — you will need it for clearances and next year's payment</li>
+                                </ul>
+                            </section>
+
+                            <div class="more">
+                                <div class="detail">
+                                    <div class="col">
+                                        <h4>01 — Name &amp; Purpose</h4>
+                                        <p>The collection arm of the City Government of Davao. It collects local taxes such as real property tax and business tax, and manages and disburses the city's funds.</p>
+
+                                        <h4>02 — Official Link</h4>
+                                        <p>https://davaocity.gov.ph/city-treasurers-office/</p>
+
+                                        <h4>03 — Contact Details</h4>
+                                        <p>📞 <a href="tel:+63822411000">(082) 241-1000</a> local 232<br>📞 <a href="tel:+63822250200">(082) 225-0200</a> (hotline)<br>✉ <a href="mailto:cto@davaocity.gov.ph">cto@davaocity.gov.ph</a></p>
+
+                                        <h4>04 — Office Address</h4>
+                                        <p>Room 1, City Hall Bldg., San Pedro St.<br>Davao City 8000</p>
+                                        <iframe class="map" src="https://www.google.com/maps?q=Davao+City+Hall%2C+San+Pedro+St%2C+Davao+City&amp;output=embed" title="Map: City Treasurer&#39;s Office, City Hall" loading="lazy"></iframe>
+                                    </div>
+
+                                    <div class="col">
+                                        <h4>05 — Latest Updates</h4>
+                                        <div class="box"><strong>Bulletin</strong>Notice of Payment of Real Property Tax for Calendar Year 2026 is posted on the CTO page.</div>
+
+                                        <h4>06 — Announcements</h4>
+                                        <div class="box"><strong>Notice</strong>Community Tax Certificates (Cedula) can now be applied for online.</div>
+
+                                        <h4>07 — Services Offered</h4>
+                                        <ul class="svc">
+                                            <li>Real Property Tax Payment</li>
+                                            <li>Transfer Tax</li>
+                                            <li>RPT Clearance / Certification</li>
+                                            <li>Business Tax Payment</li>
+                                            <li>Cedula (CTC)</li>
+                                            <li>Market &amp; Amusement Fees</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a class="linkbtn" href="https://davaocity.gov.ph/city-treasurers-office/" target="_blank" rel="noopener">I've read the guide — Proceed to davaocity.gov.ph ↗</a>
+                            <a class="back" href="#svc-ct">← Back to services</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Empty state: dcis.js shows this when no card matches the search -->
+            <p class="empty" id="emptyState" hidden>No services match your search. Try another word, or choose All Systems.</p>
+
+            <!-- FAQ (single page, so it lives here instead of a separate page).
+                 <details>/<summary> open and close on click with no JavaScript. -->
+            <section class="faq" id="faq">
+                <h2>Frequently Asked Questions</h2>
+                <details>
+                    <summary>Is DCIS | DabawONEyo an official government website?</summary>
+                    <p>No. DCIS | DabawONEyo is a directory that points you to each agency's official website. Payments, applications and requests happen on the agency's own site or office, not here.</p>
+                </details>
+                <details>
+                    <summary>Why do I have to open "Before You Click" first?</summary>
+                    <p>So you arrive prepared. It lists the requirements to bring, the office hours, and the official channels, plus tips for spotting fake pages before you pay or log in.</p>
+                </details>
+                <details>
+                    <summary>Does this site collect my personal information?</summary>
+                    <p>No. There are no forms, accounts or cookies. What you type in the search bar stays in your browser and is never sent anywhere. See the <a href="#privacy">Privacy Notice</a>.</p>
+                </details>
+                <details>
+                    <summary>The details for a service look outdated. What should I do?</summary>
+                    <p>Call the agency's hotline listed in its popup before you go. Offices can change hours and requirements without notice.</p>
+                </details>
+                <details>
+                    <summary>Where can I find emergency numbers?</summary>
+                    <p>Call 911 for any emergency. On phones, the red bar at the bottom of the screen dials it directly. On desktop, the Quick Emergency Contacts list is in the sidebar.</p>
+                </details>
+            </section>
+        </main>
+    </div>
+
+    <!-- EMERGENCY BAR (mobile, fixed bottom) — tap to call -->
+    <div class="emerg">
+        <span>EMERGENCY</span>
+        <a href="tel:911">Call 911 | Central 911</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="fcols">
+            <div>
+                <h2>NAVIGATE</h2>
+                <a href="#top">Home</a>
+                <a href="#serviceList">Service Directory</a>
+                <a href="#faq">FAQ</a>
+                <a href="tel:911">Emergency Hotline (911)</a>
+                <a href="#main">Skip to Content</a>
+            </div>
+            <div>
+                <h2>GOVERNMENT</h2>
+                <a href="https://davaocity.gov.ph" target="_blank" rel="noopener">City of Davao</a>
+                <a href="https://dilg.gov.ph" target="_blank" rel="noopener">DILG</a>
+                <a href="https://www.deped.gov.ph" target="_blank" rel="noopener">DepEd</a>
+                <a href="https://doh.gov.ph" target="_blank" rel="noopener">DOH</a>
+                <a href="https://www.dpwh.gov.ph" target="_blank" rel="noopener">DPWH</a>
+            </div>
+            <div id="legal">
+                <h2>LEGAL</h2>
+                <a href="#privacy">Privacy Notice</a>
+                <a href="#terms">Terms of Use</a>
+                <a href="https://privacy.gov.ph/data-privacy-act/" target="_blank" rel="noopener">Data Privacy Act (RA 10173)</a>
+                <a href="https://www.foi.gov.ph" target="_blank" rel="noopener">Freedom of Information</a>
+            </div>
+        </div>
+        <div class="fbot">
+            <span>© 2026 DCIS | DabawONEyo. Not an official government website — always confirm details with the agency.</span>
+            <span>Emergency: <a href="tel:911">911</a></span>
+        </div>
+    </footer>
+
+    <!-- LEGAL POPUPS — same :target popup as the service cards -->
+    <div class="popup" id="privacy" role="dialog" aria-labelledby="title-privacy">
+        <a class="popup-bg" href="#legal" tabindex="-1" aria-hidden="true"></a>
+        <div class="popup-box legal">
+            <a class="close" href="#legal" aria-label="Close Privacy Notice">✕</a>
+            <h2 class="popup-title" id="title-privacy">Privacy Notice</h2>
+            <p>DCIS | DabawONEyo does not collect, store or share personal information.</p>
+            <ul>
+                <li>There are no forms, sign-ups, accounts, cookies or tracking.</li>
+                <li>Searching happens only inside your browser. Nothing you type is sent to us or anyone else.</li>
+                <li>The maps are loaded from Google Maps, which follows Google's own privacy policy.</li>
+                <li>Official links take you to agency websites that have their own privacy policies.</li>
+            </ul>
+            <p>Your rights over your personal data are protected by the <a href="https://privacy.gov.ph/data-privacy-act/" target="_blank" rel="noopener">Data Privacy Act of 2012 (RA 10173)</a>.</p>
+            <a class="back" href="#legal">← Back</a>
+        </div>
+    </div>
+
+    <div class="popup" id="terms" role="dialog" aria-labelledby="title-terms">
+        <a class="popup-bg" href="#legal" tabindex="-1" aria-hidden="true"></a>
+        <div class="popup-box legal">
+            <a class="close" href="#legal" aria-label="Close Terms of Use">✕</a>
+            <h2 class="popup-title" id="title-terms">Terms of Use</h2>
+            <ul>
+                <li>This site is for information only. Transactions happen on each agency's official website or at its office.</li>
+                <li>Office hours, requirements and contact numbers can change. Confirm with the agency before you go or pay.</li>
+                <li>We are not responsible for the content of external websites linked here.</li>
+                <li>Agency names and logos belong to their owners and are shown only to identify each service.</li>
+            </ul>
+            <a class="back" href="#legal">← Back</a>
+        </div>
+    </div>
+
+    <!-- JavaScript at the end of <body> so the page loads first (HTML Tags slides) -->
+    <script src="dcis.js"></script>
+</body>
+</html>

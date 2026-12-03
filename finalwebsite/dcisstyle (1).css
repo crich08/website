@@ -1,0 +1,1085 @@
+/* =============================================================
+   DCIS | DabawONEyo — dcisstyle.css
+
+   MOBILE-FIRST: every rule at the top is for phones.
+   The two @media blocks at the BOTTOM add the tablet (700px+)
+   and desktop (1000px+) layouts on top of it.
+
+   COLORS USED
+   #123b5d  DCIS navy (brand, buttons, headings)
+   #06628a  link blue (darker than the old #0879a8 for contrast)
+   #c98a00  warning amber (Before You Click)
+   #b52b2b  emergency red
+   #f2b705  keyboard focus ring
+   ============================================================= */
+
+
+/*BASIC PAGE DESIGN*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #1a1a1a;
+    line-height: 1.5;
+    padding-bottom: 50px; /* room for the fixed emergency bar on mobile */
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+/* Visible keyboard focus on everything you can tab to (accessibility) */
+a:focus,
+button:focus,
+input:focus,
+label:focus {
+    outline: 3px solid #f2b705;
+    outline-offset: 2px;
+}
+
+/* Highlighted text uses the brand color */
+::selection {
+    background-color: #123b5d;
+    color: white;
+}
+
+/* Skip link: off-screen until a keyboard user tabs onto it */
+.skip {
+    position: absolute;
+    left: 10px;
+    top: -60px;
+    background-color: #123b5d;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    z-index: 200;
+}
+
+.skip:focus {
+    top: 10px;
+}
+
+
+/*TOP BAR (shown on desktop only — see media query)*/
+
+.topbar {
+    display: none;
+    background-color: black;
+    color: white;
+    padding: 10px 5%;
+    justify-content: space-between;
+    font-size: 12px;
+    align-items: center;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 20px;
+}
+
+.topbar a {
+    color: white;
+}
+
+.topbar a:hover {
+    text-decoration: underline;
+}
+
+
+/*MAIN HEADER*/
+
+.dcis-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 4%;
+    border-bottom: 1px solid gray;
+    gap: 12px;
+}
+
+.davao-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand strong {
+    color: black;
+    font-size: 17px;
+}
+
+.brand small {
+    color: #555555;
+    font-size: 11px;
+}
+
+.dcis-main-nav {
+    display: none; /* desktop only */
+    gap: 25px;
+}
+
+.dcis-main-nav a {
+    color: black;
+    font-size: 15px;
+}
+
+.dcis-main-nav a:hover {
+    color: #06628a;
+    text-decoration: underline;
+}
+
+.dcis-main-nav a.active {
+    color: #06628a;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
+/*LANGUAGE BUTTONS*/
+
+.language {
+    display: flex;
+    gap: 5px;
+    margin-left: auto; /* pushes language + burger to the right on mobile */
+}
+
+.language button {
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.language button.on {
+    background-color: #123b5d;
+    color: white;
+    border-color: black;
+}
+
+
+/*BURGER MENU (mobile) — opened with :target, no JavaScript*/
+
+.menu-burger {
+    display: inline-block;
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+    padding: 8px 14px;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+.menu-burger:hover {
+    background-color: #123b5d;
+    color: white;
+}
+
+.mobile-menu {
+    display: none;
+    width: 100%; /* drops to its own row under the header */
+    border-top: 1px solid #dddddd;
+}
+
+/* The menu shows only while the URL ends in #mobileMenu */
+.mobile-menu:target {
+    display: block;
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 12px 5px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 15px;
+}
+
+.mobile-menu a:hover {
+    color: #06628a;
+}
+
+.mobile-menu .menu-close {
+    color: #555555;
+    border-bottom: none;
+}
+
+
+/*MAIN LAYOUT (mobile = one column)*/
+
+.layout {
+    padding: 20px 4%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+
+/*SIDEBAR (desktop only)*/
+
+.sidebar {
+    display: none;
+    border: 1px solid gray;
+    padding: 15px;
+}
+
+.sidebar h2 {
+    color: black;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.categories,
+.contacts {
+    list-style: none;
+    padding: 0;
+}
+
+.categories li {
+    margin-bottom: 8px;
+}
+
+.categories label {
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    color: black;
+    cursor: pointer;
+}
+
+.categories label:hover {
+    background-color: #123b5d;
+    color: white;
+}
+
+.contacts li {
+    padding: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.contacts a {
+    color: #06628a;
+    font-size: 13px;
+}
+
+.contacts a:hover {
+    text-decoration: underline;
+}
+
+
+/*HEADLINE/HERO*/
+
+.hero {
+    padding: 5px 0 20px;
+}
+
+.hero h1 {
+    margin: 5px 0;
+    font-size: 26px;
+    color: black;
+}
+
+.hero .crumb {
+    margin: 0;
+    font-size: 12px;
+    color: #555555;
+    letter-spacing: 1px;
+}
+
+.hero .lede {
+    margin: 0 0 15px;
+    font-size: 15px;
+    color: #444444;
+}
+
+
+/*SEARCH BAR*/
+
+.search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid gray;
+    border-radius: 22px;
+    padding: 0 15px 0 40px;
+    font-size: 16px; /* 16px stops phones from auto-zooming */
+}
+
+.search input:focus {
+    border-color: #123b5d;
+}
+
+.search span {
+    position: absolute;
+    left: 15px;
+    font-size: 18px;
+    color: #555555;
+}
+
+
+/*CATEGORY FILTER — CSS ONLY
+  1. The radio buttons are hidden but still reachable by keyboard.
+  2. :checked + the general sibling selector (~) hide/show cards
+     using their data-cat attribute (attribute selector).          */
+
+.filter {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+}
+
+/* Step 1: a specific category is chosen → hide ALL cards... */
+#f-lgu:checked ~ .content .card,
+#f-utilities:checked ~ .content .card,
+#f-health:checked ~ .content .card,
+#f-transport:checked ~ .content .card {
+    display: none;
+}
+
+/* Step 2: ...then show back only the cards whose data-cat matches */
+#f-lgu:checked ~ .content .card[data-cat="lgu"],
+#f-utilities:checked ~ .content .card[data-cat="utilities"],
+#f-health:checked ~ .content .card[data-cat="health"],
+#f-transport:checked ~ .content .card[data-cat="transport"] {
+    display: block;
+}
+
+/* Highlight the chosen chip / sidebar label */
+#f-all:checked ~ .content label[for="f-all"],
+#f-lgu:checked ~ .content label[for="f-lgu"],
+#f-utilities:checked ~ .content label[for="f-utilities"],
+#f-health:checked ~ .content label[for="f-health"],
+#f-transport:checked ~ .content label[for="f-transport"],
+#f-all:checked ~ .sidebar label[for="f-all"],
+#f-lgu:checked ~ .sidebar label[for="f-lgu"],
+#f-utilities:checked ~ .sidebar label[for="f-utilities"],
+#f-health:checked ~ .sidebar label[for="f-health"],
+#f-transport:checked ~ .sidebar label[for="f-transport"] {
+    background-color: #123b5d;
+    color: white;
+}
+
+/* Keyboard focus on a hidden radio → show the ring on its label */
+#f-all:focus ~ .content label[for="f-all"],
+#f-lgu:focus ~ .content label[for="f-lgu"],
+#f-utilities:focus ~ .content label[for="f-utilities"],
+#f-health:focus ~ .content label[for="f-health"],
+#f-transport:focus ~ .content label[for="f-transport"],
+#f-all:focus ~ .sidebar label[for="f-all"],
+#f-lgu:focus ~ .sidebar label[for="f-lgu"],
+#f-utilities:focus ~ .sidebar label[for="f-utilities"],
+#f-health:focus ~ .sidebar label[for="f-health"],
+#f-transport:focus ~ .sidebar label[for="f-transport"] {
+    outline: 3px solid #f2b705;
+    outline-offset: 2px;
+}
+
+/* While filtered: name the chosen category after the title
+   (the number of services is updated by dcis.js) */
+#f-lgu:checked ~ .content #statusTitle::after { content: " — LGU & TAXES"; }
+#f-utilities:checked ~ .content #statusTitle::after { content: " — UTILITIES & BILLS"; }
+#f-health:checked ~ .content #statusTitle::after { content: " — HEALTH & RELIEF"; }
+#f-transport:checked ~ .content #statusTitle::after { content: " — TRANSPORT & SAFETY"; }
+
+
+/*CATEGORY CHIPS (mobile only)*/
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 20px;
+}
+
+.chips label {
+    background-color: white;
+    border: 1px solid #cccccc;
+    padding: 8px 12px; /* bigger tap target than before */
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.chips label:hover {
+    background-color: #123b5d;
+    color: white;
+}
+
+
+/*STATUS LINE*/
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid gray;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+#statusTitle {
+    margin: 0;
+    font-size: 13px;
+    color: #444444;
+    letter-spacing: 1px;
+}
+
+#statusCount {
+    font-size: 13px;
+    color: #444444;
+}
+
+
+/*SERVICE CARDS*/
+
+.list {
+    display: grid;
+    grid-template-columns: 1fr; /* one card per row on phones */
+    gap: 15px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding-bottom: 18px;
+}
+
+.card:hover {
+    border-color: #123b5d;
+}
+
+/* After closing a popup you land back on its card — mark it */
+.card:target {
+    border-color: #c98a00;
+}
+
+.head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 20px 10px;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+/* dcis.js swaps a logo that fails to load for this initials badge */
+.logo-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #123b5d;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+/* dcis.js adds .no-match to cards that don't fit the search.
+   !important so it wins over the category filter's display: block */
+.card.no-match {
+    display: none !important;
+}
+
+.info {
+    flex: 1;
+}
+
+.name {
+    color: #123b5d;
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.desc {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #e7f4fa;
+    color: #06628a;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.tag.gov {
+    background-color: #e9f5e9;
+    color: #2e6b31;
+}
+
+.tag.priv {
+    background-color: #f1ecf8;
+    color: #563688;
+}
+
+/* Official website line on the card (plain text, NOT a link — the
+   link is only inside the popup, after the Before You Click guide) */
+.site {
+    margin: 0;
+    padding: 0 20px;
+    font-size: 13px;
+    color: #555555;
+}
+
+.site-url {
+    color: #123b5d;
+    font-weight: bold;
+}
+
+.site-url::before {
+    content: "🌐 ";
+}
+
+
+/*BEFORE YOU CLICK (on each card) — this opens the popup*/
+
+.notice {
+    background-color: #fff6dc;
+    border-left: 4px solid #c98a00;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 5px;
+    margin: 12px 20px 0;
+}
+
+.notice:hover {
+    background-color: #ffeab0;
+}
+
+.notice .q {
+    background-color: #123b5d;
+    color: white;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 50%;
+}
+
+.notice-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+}
+
+.notice strong {
+    color: #123b5d;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.notice-text span {
+    font-size: 13px;
+    color: #333333;
+}
+
+.notice .go {
+    color: #123b5d;
+    font-size: 18px;
+}
+
+
+/*POPUP — :target pseudo-class (CSS Selectors pt.2)
+  Hidden by default. When the URL ends in #info-____, the popup with
+  that id becomes the "target" and :target turns it on.            */
+
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* dark see-through backdrop */
+    z-index: 100;
+    overflow-y: auto; /* long popups scroll inside themselves */
+    padding: 15px;
+}
+
+.popup:target {
+    display: block;
+}
+
+/* Invisible full-screen link behind the box: clicking outside closes it */
+.popup-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.popup-box {
+    position: relative; /* sits above .popup-bg */
+    background-color: white;
+    max-width: 950px;
+    margin: 10px auto;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: #eeeeee;
+    font-size: 18px;
+}
+
+.close:hover {
+    background-color: #123b5d;
+    color: white;
+}
+
+.popup-title {
+    color: #123b5d;
+    font-size: 20px;
+    margin: 0 50px 15px 0; /* right margin keeps text clear of the ✕ */
+}
+
+
+/*BEFORE YOU CLICK GUIDE (top of popup)*/
+
+.guide {
+    background-color: #fff6dc;
+    border-left: 4px solid #c98a00;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.guide h4 {
+    margin: 0 0 10px;
+    color: #123b5d;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.guide h5 {
+    margin: 0 0 4px;
+    color: #123b5d;
+    font-size: 13px;
+}
+
+.guide ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.guide p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.safe {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #c98a00;
+    color: #444444;
+}
+
+
+/*SERVICE DETAILS (the 7 info fields inside the popup)*/
+
+.more {
+    border-top: 1px solid #dddddd;
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 25px;
+}
+
+.col h4 {
+    color: #123b5d;
+    font-size: 14px;
+    margin: 20px 0 8px;
+}
+
+.col p {
+    color: #444444;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 10px;
+}
+
+.col a {
+    color: #06628a;
+    text-decoration: underline;
+}
+
+.map {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border: 0;
+    border-radius: 5px;
+    background-color: #eeeeee; /* shows while the map loads */
+}
+
+.box {
+    background-color: #f4f7f9;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.box strong {
+    display: block;
+    color: #123b5d;
+    margin-bottom: 5px;
+}
+
+.svc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0;
+    padding-left: 18px;
+    color: #444444;
+    font-size: 13px;
+}
+
+/* Proceed button — the ONLY link to the official site */
+.linkbtn {
+    display: block;
+    background-color: #123b5d;
+    color: white;
+    padding: 14px;
+    border-radius: 5px;
+    margin: 20px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.linkbtn:hover {
+    background-color: #0d2c46;
+    text-decoration: underline;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    color: #06628a;
+    font-size: 14px;
+    padding: 8px;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+
+/*EMPTY SEARCH RESULT*/
+
+.empty {
+    background-color: #f4f7f9;
+    padding: 25px;
+    text-align: center;
+    border-radius: 8px;
+    color: #444444;
+    font-size: 14px;
+}
+
+
+/*FAQ — <details>/<summary> open and close without JavaScript*/
+
+.faq {
+    margin-top: 35px;
+}
+
+.faq h2 {
+    font-size: 18px;
+    color: #123b5d;
+    margin: 0 0 12px;
+}
+
+.faq details {
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 0 15px;
+}
+
+.faq summary {
+    padding: 14px 0;
+    font-weight: bold;
+    color: #123b5d;
+    cursor: pointer;
+}
+
+.faq summary:hover {
+    color: #06628a;
+}
+
+.faq details p {
+    margin: 0 0 14px;
+    color: #444444;
+    font-size: 14px;
+}
+
+.faq a,
+.legal a {
+    color: #06628a;
+    text-decoration: underline;
+}
+
+
+/*LEGAL POPUPS (Privacy Notice, Terms of Use)*/
+
+.popup-box.legal {
+    max-width: 600px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.popup-box.legal ul {
+    padding-left: 20px;
+    line-height: 1.7;
+}
+
+
+/*FOOTER*/
+
+.site-footer {
+    background-color: #123b5d;
+    color: white;
+    padding: 30px 5%;
+}
+
+.fcols {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columns on phones */
+    gap: 20px;
+}
+
+.fcols h2 {
+    font-size: 13px;
+    margin: 0 0 12px;
+    letter-spacing: 1px;
+}
+
+.fcols a {
+    display: block;
+    color: #c9d3da;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.fcols a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.fbot a {
+    color: white;
+    text-decoration: underline;
+}
+
+.fbot {
+    border-top: 1px solid #557186;
+    margin-top: 25px;
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    color: #d5e2ea;
+}
+
+
+/*EMERGENCY BAR (mobile, fixed to the bottom of the screen)*/
+
+.emerg {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #b52b2b;
+    color: white;
+    padding: 12px 20px;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 50;
+}
+
+.emerg a {
+    color: white;
+    text-decoration: underline;
+}
+
+
+/* =============================================================
+   TABLET — 700px and wider
+   ============================================================= */
+
+@media (min-width: 700px) {
+
+    .list {
+        grid-template-columns: 1fr 1fr; /* 2 cards per row */
+    }
+
+    .guide-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .detail {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .popup {
+        padding: 30px;
+    }
+
+    .popup-box {
+        padding: 30px;
+    }
+
+    .fcols {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .fbot {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+
+/* =============================================================
+   DESKTOP — 1000px and wider
+   ============================================================= */
+
+@media (min-width: 1000px) {
+
+    body {
+        padding-bottom: 0; /* no emergency bar on desktop */
+    }
+
+    .topbar {
+        display: flex;
+    }
+
+    .dcis-header {
+        padding: 15px 5%;
+        gap: 15px;
+    }
+
+    .davao-logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .brand strong {
+        font-size: 20px;
+    }
+
+    .dcis-main-nav {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .language {
+        margin-left: 0;
+    }
+
+    .menu-burger,
+    .mobile-menu,
+    .mobile-menu:target {
+        display: none;
+    }
+
+    .layout {
+        display: grid;
+        grid-template-columns: 1fr 225px;
+        gap: 35px;
+        padding: 25px 3%;
+    }
+
+    .content {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .sidebar {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .chips {
+        display: none; /* the sidebar does the filtering on desktop */
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .emerg {
+        display: none;
+    }
+}
